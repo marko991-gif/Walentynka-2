@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walentynka</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #ffe6f0;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #e60073;
+    margin-bottom: 30px;
+  }
+
+  #valentineBtn {
+    background: #ff3366;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  #valentineBtn:hover {
+    background: #ff6699;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: red;
+    animation: fall 2s linear forwards;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(0) rotate(0deg);}
+    100% {transform: translateY(500px) rotate(360deg);}
+  }
+</style>
+</head>
+<body>
+
+<h1>Zostań moją Walentynką 💖</h1>
+<button id="valentineBtn">Nie klikaj!</button>
+
+<script>
+let btn = document.getElementById('valentineBtn');
+let clickCount = 0;
+
+btn.addEventListener('click', () => {
+  clickCount++;
+
+  // Powiększanie przy każdym kliknięciu
+  btn.style.transform = `scale(${1 + clickCount * 0.1})`;
+
+  // Po np. 5 kliknięciach wyświetlamy walentynkowy efekt
+  if(clickCount >= 5) {
+    btn.style.display = 'none';
+    document.querySelector('h1').textContent = "Tak! 💖 Jesteś moją Walentynką!";
+
+    // Prosty efekt konfetti
+    for(let i=0; i<50; i++) {
+      let confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+      document.body.appendChild(confetti);
+
+      // Usuwanie konfetti po animacji
+      setTimeout(() => confetti.remove(), 2000);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
